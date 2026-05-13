@@ -1,0 +1,23 @@
+#!/bin/bash
+
+# Basic configuration
+sketchybar --bar height=32        \
+                 blur_radius=30   \
+                 position=top     \
+                 sticky=off       \
+                 padding_left=10  \
+                 padding_right=10 \
+                 color=0x15ffffff
+
+# Add a simple clock
+sketchybar --add item clock right                              \
+           --set clock   update_freq=10                        \
+                         icon=""                              \
+                         script="~/.config/sketchybar/plugins/clock.sh"
+
+# Add AeroSpace workspace indicator  
+sketchybar --add item space left                               \
+           --set space   script="~/.config/sketchybar/plugins/aerospace.sh" \
+                         click_script="aerospace list-workspaces --focused"
+
+echo "sketchybar configuration loaded.."
