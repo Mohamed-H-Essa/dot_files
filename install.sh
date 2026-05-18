@@ -25,19 +25,22 @@ link "$DOTFILES_DIR/zprofile" "$HOME/.zprofile"
 echo "[git]"
 link "$DOTFILES_DIR/gitconfig" "$HOME/.gitconfig"
 
-# Tmux
-echo "[tmux]"
-link "$DOTFILES_DIR/tmux.conf" "$HOME/.tmux.conf"
+# Tmux — skipped on this machine (managed separately)
+echo "[tmux] skipped (managed outside this repo)"
 
 # Neovim
 echo "[nvim]"
 mkdir -p "$HOME/.config"
 link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 
-# AeroSpace
-echo "[aerospace]"
-mkdir -p "$HOME/.config/aerospace"
-link "$DOTFILES_DIR/aerospace/aerospace.toml" "$HOME/.config/aerospace/aerospace.toml"
+# AeroSpace — only link if the repo actually has the file (not present in this checkout)
+if [ -f "$DOTFILES_DIR/aerospace/aerospace.toml" ]; then
+  echo "[aerospace]"
+  mkdir -p "$HOME/.config/aerospace"
+  link "$DOTFILES_DIR/aerospace/aerospace.toml" "$HOME/.config/aerospace/aerospace.toml"
+else
+  echo "[aerospace] skipped (no aerospace/aerospace.toml in repo)"
+fi
 
 # SketchyBar
 echo "[sketchybar]"

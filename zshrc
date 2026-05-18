@@ -1,3 +1,10 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
@@ -72,7 +79,7 @@ ZSH_THEME="robbyrussell"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
-source $ZSH/oh-my-zsh.sh
+[ -r "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -121,7 +128,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Added by Antigravity
-export PATH="/Users/mohamedessa/.antigravity/antigravity/bin:$PATH"
+export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
 export OLLAMA_ORIGINS="*"
 export OLLAMA_HOST="0.0.0.0:11434"
 
@@ -158,9 +165,8 @@ function claude-glm() {
   command claude "$@"
 }
 
-funcction qr() {
+function qr() {
   command qrencode -t ANSIUTF8 "$@"
-
 }
 
 alias pip=pip3
@@ -178,7 +184,7 @@ autoload bashcompinit && bashcompinit
 complete -C aws_completer aws
 
 # OpenClaw Completion
-source "/Users/mohamedessa/.openclaw/completions/openclaw.zsh"
+[ -r "$HOME/.openclaw/completions/openclaw.zsh" ] && source "$HOME/.openclaw/completions/openclaw.zsh"
 
 alias pro="clear &&claude-pro --dangerously-skip-permissions"
 
@@ -191,12 +197,41 @@ export PATH="$HOME/.local/bin:$PATH"
 
 
 # Herd injected PHP 8.4 configuration.
-export HERD_PHP_84_INI_SCAN_DIR="/Users/mohamedessa/Library/Application Support/Herd/config/php/84/"
+export HERD_PHP_84_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/84/"
 
 
 # Herd injected PHP binary.
-export PATH="/Users/mohamedessa/Library/Application Support/Herd/bin/":$PATH
+export PATH="$HOME/Library/Application Support/Herd/bin/":$PATH
 
 
 # Herd injected PHP 8.3 configuration.
-export HERD_PHP_83_INI_SCAN_DIR="/Users/mohamedessa/Library/Application Support/Herd/config/php/83/"
+export HERD_PHP_83_INI_SCAN_DIR="$HOME/Library/Application Support/Herd/config/php/83/"
+
+
+# ---- Machine-local extras (Powerlevel10k, Flutter, Android, Java) ----
+# Powerlevel10k theme (only sourced when installed; falls back to OMZ theme otherwise)
+if [ -r /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme ]; then
+  source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+  [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+fi
+
+# Flutter
+[ -d "$HOME/Documents/flutter/bin" ] && export PATH="$HOME/Documents/flutter/bin:$PATH"
+export PATH="$PATH:$HOME/.pub-cache/bin"
+export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
+
+# Dart CLI completion
+[[ -f "$HOME/.dart-cli-completion/zsh-config.zsh" ]] && . "$HOME/.dart-cli-completion/zsh-config.zsh" || true
+
+# Java 17 (required for Android/Flutter builds)
+if /usr/libexec/java_home -v 17 >/dev/null 2>&1; then
+  export JAVA_HOME=$(/usr/libexec/java_home -v 17)
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
+
+# Android SDK
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export ANDROID_SDK_ROOT="$HOME/Library/Android/sdk"
+  export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+fi

@@ -3,3 +3,8 @@
 [user]
 	name = mhosny
 	email = mhosny67710@gmail.com
+[http]
+	postBuffer = 524288000
+	version = HTTP/1.1
+[alias]
+	pushall = !git push origin && git push github
