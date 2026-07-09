@@ -135,8 +135,8 @@ export OLLAMA_HOST="0.0.0.0:11434"
 
 
 
-# Store your GLM key here (set in ~/.secrets or export manually)
-export Z_AI_API_KEY="${Z_AI_API_KEY:-}"
+# Load private secrets (GLM/Z.AI key lives in ~/.secrets)
+[ -r "$HOME/.secrets" ] && source "$HOME/.secrets"
 
 # Use Claude Pro (logged-in account)
 function claude-pro() {
@@ -152,15 +152,19 @@ function claude-pro() {
 }
 
 
-# Use GLM-5
+# Use GLM-5.2
 function claude-glm() {
+  if [ -z "$Z_AI_API_KEY" ]; then
+    echo "claude-glm: Z_AI_API_KEY is not set. Add it to ~/.secrets." >&2
+    return 1
+  fi
   export ANTHROPIC_BASE_URL="https://api.z.ai/api/anthropic"
   export ANTHROPIC_AUTH_TOKEN="${Z_AI_API_KEY}"
   export API_TIMEOUT_MS="3000000"
   export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"
-  export ANTHROPIC_DEFAULT_OPUS_MODEL="GLM-5.1"
-  export ANTHROPIC_DEFAULT_SONNET_MODEL="GLM-5.1"
-  export ANTHROPIC_DEFAULT_HAIKU_MODEL="GLM-5-Air"
+  export ANTHROPIC_DEFAULT_OPUS_MODEL="glm-5.2"
+  export ANTHROPIC_DEFAULT_SONNET_MODEL="glm-5.2"
+  export ANTHROPIC_DEFAULT_HAIKU_MODEL="glm-5-air"
   export CLAUDE_CODE_EFFORT_LEVEL="max"
   command claude "$@"
 }
