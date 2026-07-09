@@ -1,4 +1,17 @@
+# OS / editor cruft
 .DS_Store
 *.bak
 *.log
+*.swp
+
+# Secrets — never commit these
 .secrets
+*.secret
+*.secrets
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+id_ed25519
+*_history
